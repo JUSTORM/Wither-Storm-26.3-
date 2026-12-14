@@ -13,6 +13,7 @@ public final class WitherStormMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ModSounds.STORM_AMBIENCE.toString();
         ModEntities.register();
         FabricDefaultAttributeRegistry.register(
                 ModEntities.WITHER_STORM,
