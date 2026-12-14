@@ -1,0 +1,14 @@
+JUSTORM WITHER STORM — CHANGELOG
+
+0.4.0-alpha.1-fabric
+- Port inicial desde NeoForge a Fabric.
+- Inicializador común Fabric y entrypoint de cliente.
+- Registro de entidad mediante el registro vanilla.
+- Registro de atributos con Fabric API.
+- Renderer temporal registrado mediante Fabric Rendering API.
+- Build actualizado a Fabric Loom para Minecraft 26.3.
+- Workflow de GitHub Actions para producir el JAR remapeado.
+
+Hereda del prototipo 0.3.1:
+- Nueve fases, 1800 HP, tractor beam, absorción limitada,
+  shockwaves, partículas y regeneración.

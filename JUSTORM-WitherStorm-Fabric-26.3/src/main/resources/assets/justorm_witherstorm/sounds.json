@@ -1,0 +1,8 @@
+{
+  "storm_ambience": {
+    "sounds": [
+      { "name": "justorm_witherstorm:music/storm_ambience", "stream": true }
+    ],
+    "subtitle": "subtitles.justorm_witherstorm.storm_ambience"
+  }
+}

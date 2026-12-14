@@ -1,0 +1,87 @@
+JUSTORM STUDIOS — WITHER STORM
+PLAN DE DESARROLLO 0.4.0
+Minecraft Java 26.3 · Fabric 26.3
+
+IMPORTANTE: Este archivo es una hoja de ruta técnica. No afirma que las funciones marcadas como pendientes ya estén implementadas.
+
+OBJETIVO DE LA 0.4.0
+Convertir el prototipo Alpha 0.3.1 en un jefe completo, con modelo propio, tentáculos articulados, dimensión interior explorable y música dinámica por fase.
+
+ESTADO REAL HEREDADO DE 0.3.1
+[HECHO EN CÓDIGO FUENTE]
+- Entidad WitherStormEntity basada provisionalmente en WitherBoss.
+- 9 fases calculadas por porcentaje de vida.
+- 1800 puntos de vida.
+- Atracción de entidades cercanas (tractor beam).
+- Absorción limitada de bloques normales desde fase 3.
+- Ondas de choque y partículas provisionales.
+- Regeneración en fases avanzadas.
+- Una pista ambiental OGG incluida.
+- Renderer provisional basado en el Wither vanilla.
+
+[PENDIENTE — NO IMPLEMENTADO]
+- Modelo 3D original y animaciones de tentáculos.
+- Dimensión interior registrada y generada en el juego.
+- Portal/entrada/salida funcional de la dimensión.
+- Núcleo interior, salas y objetivos de exploración.
+- Reproducción automática y sincronizada de música según fase.
+- Sonidos propios para ataques y transformaciones.
+- Pruebas de integración en Minecraft 26.3 + Fabric 26.3.
+
+DISEÑO DE LAS 9 FASES
+1. Despertar: aparición, baja atracción y partículas discretas.
+2. Cazador: mayor alcance de atracción.
+3. Absorción: empieza a consumir bloques comunes en un radio limitado.
+4. Expansión: aumenta el tamaño visual previsto y frecuencia de ataques.
+5. Asedio: ondas de choque más frecuentes.
+6. Devorador: absorción más amplia, con lista de bloques protegidos.
+7. Cataclismo: partículas intensas y regeneración moderada.
+8. Colosal: ataques finales y mayor presencia visual.
+9. Tormenta definitiva: patrón final, música de clímax y acceso al encuentro interior.
+
+DIMENSIÓN INTERIOR — DISEÑO FUNCIONAL PROPUESTO
+- Identificador previsto: justorm_witherstorm:inside_storm.
+- Ambiente oscuro orgánico, niebla y estructuras suspendidas.
+- Zona de entrada segura y punto de retorno.
+- Núcleo central como objetivo del encuentro.
+- Pasillos/salas conectados; evitar generación infinita sin límites.
+- Salida mediante portal o interacción con el punto de entrada.
+- Guardar el vínculo con la entidad/jugador para evitar teletransportes involuntarios.
+- La dimensión debe poder probarse en un mundo nuevo y en servidor dedicado.
+
+MODELO Y ANIMACIONES — ESPECIFICACIÓN
+- Silueta de criatura colosal con núcleo reconocible.
+- Tentáculos separados por segmentos para permitir animación.
+- Animaciones: reposo, desplazamiento, atracción, absorción, golpe y transición de fase.
+- LOD/recorte de segmentos lejanos para reducir coste de renderizado.
+- No reutilizar modelos, texturas, sonidos ni música extraídos de otros mods.
+
+MÚSICA DINÁMICA — ESPECIFICACIÓN
+- Mantener la pista original incluida como ambiente provisional.
+- Crear pistas originales o variaciones propias para grupos de fases.
+- Cambiar de pista solo en cliente, con fundido de salida/entrada.
+- Evitar iniciar una nueva instancia de audio cada tick.
+- Sincronizar el número de fase desde el servidor mediante datos de entidad/evento de red.
+- Verificar volumen, pausa, cambio de dimensión y desconexión.
+
+ORDEN DE IMPLEMENTACIÓN Y PRUEBAS
+A. Confirmar que el proyecto compila con JDK 25 y las dependencias exactas de Fabric 26.3.
+B. Sustituir el renderer provisional por modelo y animaciones propios.
+C. Implementar y registrar la dimensión, su generador, portal y salida.
+D. Implementar salas, núcleo y objetivo interior.
+E. Implementar controlador de música por fase y fundidos.
+F. Pruebas en cliente y servidor dedicado; corregir errores y rendimiento.
+G. Empaquetar JAR, probar instalación limpia y preparar página de CurseForge.
+
+REQUISITOS DE VALIDACIÓN ANTES DE PUBLICAR
+- Compilación Gradle exitosa con JDK 25.
+- El mod carga en una instalación limpia de Fabric 26.3.
+- Invocación /summon justorm_witherstorm:wither_storm funciona.
+- Las 9 fases se activan en orden y no se reinician incorrectamente.
+- La dimensión permite entrar, explorar y salir sin perder al jugador.
+- Música cambia correctamente y no se superpone.
+- No hay errores críticos en latest.log ni en servidor dedicado.
+- Prueba de rendimiento con varias entidades y mundo de respaldo.
+
+NOTA DE COMPATIBILIDAD
+El entorno de creación usado para esta entrega solo dispone de Java 21 y no tiene Gradle instalado. Por ello no es posible certificar una compilación de Minecraft 26.3, que este proyecto configura para Java 25. No publicar como versión jugable terminada hasta superar las pruebas anteriores.

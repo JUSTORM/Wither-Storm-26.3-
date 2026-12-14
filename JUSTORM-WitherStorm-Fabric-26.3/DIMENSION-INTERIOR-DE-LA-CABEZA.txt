@@ -1,0 +1,15 @@
+DIMENSION INTERIOR DE LA CABEZA - DISEÑO
+========================================
+Nombre planeado: justorm_witherstorm:storm_core
+
+Concepto de mapa:
+- Entrada: portal/nucleo que se activa al alcanzar una fase avanzada.
+- Zona 1: tejido/cavernas orgánicas con niebla y partículas.
+- Zona 2: pasillos de raíces y restos absorbidos.
+- Zona 3: cámaras de mobs atrapados y bloques flotantes.
+- Zona final: núcleo del Wither Storm y encuentro final.
+
+ESTADO:
+Esto es un documento de diseño, no una dimensión registrada ni accesible
+en el juego todavía. El teletransporte, portal, generación y retorno requieren
+implementación y pruebas específicas para Minecraft/NeoForge 26.3.
